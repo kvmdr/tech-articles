@@ -1,55 +1,116 @@
-"""Publish or update every devto/*.md article on dev.to.
+"""Publish or update every devto/*.md article on dev.to, then on the blog.
 
 Each file holds dev.to front matter (title, published, tags, cover_image).
-The dev.to article id for each file is kept in devto/ids.json, so a file is
-created once and updated on later pushes, never posted twice.
+dev.to ids are kept in devto/ids.json and blog (Hashnode) ids in
+hashnode/ids.json, so a file is created once and updated on later pushes,
+never posted twice. The blog copy points back to dev.to as the original.
+If images/<cover name>-1600x840.png exists it is used as the blog cover,
+because the blog crops covers to that shape.
 """
 import json
 import os
 import pathlib
+import re
 import sys
 import urllib.error
 import urllib.request
 
-API = "https://dev.to/api/articles"
-key = os.environ.get("DEVTO_API_KEY", "")
-if not key:
-    print("DEVTO_API_KEY secret is not set, skipping dev.to publish.")
-    sys.exit(0)
-
-root = pathlib.Path(__file__).resolve().parent.parent / "devto"
-ids_path = root / "ids.json"
-ids = json.loads(ids_path.read_text()) if ids_path.exists() else {}
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DEVTO_API = "https://dev.to/api/articles"
+HN_API = "https://gql-beta.hashnode.com/"
+HN_PUBLICATION = "6b0cac95db614eaaad6c0965"
+UA = "kvmdr-tech-articles"
+devto_key = os.environ.get("DEVTO_API_KEY", "")
+hn_token = os.environ.get("HASHNODE_TOKEN", "")
 
 
-def call(method, url, body):
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(body).encode(),
-        method=method,
-        headers={"api-key": key, "Content-Type": "application/json",
-                 "Accept": "application/vnd.forem.api-v1+json",
-                 "User-Agent": "kvmdr-tech-articles"},
-    )
+def load(p):
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def save(p, d):
+    p.parent.mkdir(exist_ok=True)
+    p.write_text(json.dumps(d, indent=2) + "\n")
+
+
+def http(method, url, body, headers):
+    req = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None,
+                                 method=method, headers={"Content-Type": "application/json",
+                                                         "User-Agent": UA, **headers})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read())
 
 
+def front_matter(md):
+    m = re.match(r"^---\n(.*?)\n---\n", md, re.S)
+    fm = {}
+    if m:
+        for line in m.group(1).splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                fm[k.strip()] = v.strip()
+    body = md[m.end():].lstrip() if m else md
+    return fm, body
+
+
+def hn(query, variables):
+    res = http("POST", HN_API, {"query": query, "variables": variables}, {"Authorization": hn_token})
+    if res.get("errors"):
+        raise RuntimeError(json.dumps(res["errors"])[:400])
+    return res["data"]
+
+
+devto_ids_p, hn_ids_p = ROOT / "devto" / "ids.json", ROOT / "hashnode" / "ids.json"
+devto_ids, hn_ids = load(devto_ids_p), load(hn_ids_p)
 failed = False
-for md in sorted(root.glob("*.md")):
-    body = {"article": {"body_markdown": md.read_text()}}
-    name = md.name
+
+if not devto_key:
+    print("DEVTO_API_KEY secret is not set, skipping.")
+    sys.exit(0)
+
+for md_path in sorted((ROOT / "devto").glob("*.md")):
+    name, md = md_path.name, md_path.read_text()
+    fm, body = front_matter(md)
+    h = {"api-key": devto_key, "Accept": "application/vnd.forem.api-v1+json"}
     try:
-        if name in ids:
-            res = call("PUT", f"{API}/{ids[name]}", body)
-            print(f"updated {name}: {res.get('url')}")
+        payload = {"article": {"body_markdown": md}}
+        if name in devto_ids:
+            res = http("PUT", f"{DEVTO_API}/{devto_ids[name]}", payload, h)
+            print(f"dev.to updated {name}: {res.get('url')}")
         else:
-            res = call("POST", API, body)
-            ids[name] = res["id"]
-            ids_path.write_text(json.dumps(ids, indent=2) + "\n")
-            print(f"created {name}: {res.get('url')}")
+            res = http("POST", DEVTO_API, payload, h)
+            devto_ids[name] = res["id"]
+            save(devto_ids_p, devto_ids)
+            print(f"dev.to created {name}: {res.get('url')}")
+        devto_url = res.get("url")
     except urllib.error.HTTPError as e:
         failed = True
-        print(f"error {name}: HTTP {e.code} {e.read().decode()[:300]}")
+        print(f"dev.to error {name}: HTTP {e.code} {e.read().decode()[:300]}")
+        continue
+
+    if not hn_token or fm.get("published", "").lower() != "true":
+        continue
+    cover = fm.get("cover_image", "")
+    wide = re.sub(r"\.png$", "-1600x840.png", cover)
+    if wide != cover and (ROOT / "images" / wide.rsplit("/", 1)[-1]).exists():
+        cover = wide
+    tags = [t.strip() for t in fm.get("tags", "").split(",") if t.strip()]
+    inp = {"title": fm.get("title", "").strip('"'), "contentMarkdown": body,
+           "originalArticleURL": devto_url, "coverImage": cover or None,
+           "tags": [{"slug": t, "name": t} for t in tags]}
+    try:
+        if name in hn_ids:
+            inp["id"] = hn_ids[name]
+            d = hn("mutation($input: UpdatePostInput!){updatePost(input:$input){post{url}}}", {"input": inp})
+            print(f"blog updated {name}: {d['updatePost']['post']['url']}")
+        else:
+            inp["publicationId"] = HN_PUBLICATION
+            d = hn("mutation($input: PublishPostInput!){publishPost(input:$input){post{id url}}}", {"input": inp})
+            hn_ids[name] = d["publishPost"]["post"]["id"]
+            save(hn_ids_p, hn_ids)
+            print(f"blog created {name}: {d['publishPost']['post']['url']}")
+    except Exception as e:
+        failed = True
+        print(f"blog error {name}: {str(e)[:300]}")
 
 sys.exit(1 if failed else 0)
