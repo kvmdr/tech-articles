@@ -1,14 +1,14 @@
 ---
 title: VMwareからKVMへの移行で、本当に大変なのはハイパーバイザー以外だった
 tags:
-  - Proxmox
+  - proxmox
   - oVirt
   - KVM
   - 仮想化
   - DR
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-11-30T21:57:14+09:00'
+id: a96d28342b204840b31a
 organization_url_name: null
 slide: false
 ignorePublish: false
