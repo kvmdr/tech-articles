@@ -1,0 +1,24 @@
+{
+  "name": "tech-articles",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kvmdr/tech-articles.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/kvmdr/tech-articles/issues"
+  },
+  "homepage": "https://github.com/kvmdr/tech-articles#readme",
+  "devDependencies": {
+    "@qiita/qiita-cli": "^1.13.0",
+    "zenn-cli": "^0.5.18"
+  }
+}
