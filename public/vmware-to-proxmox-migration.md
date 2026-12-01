@@ -2,16 +2,18 @@
 title: VMware から Proxmox VE へ移行する：インポートウィザードの手順とチェックリスト
 tags:
   - proxmox
-  - VMware
+  - vmware
   - KVM
   - 仮想化
   - 移行
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-02T08:30:58+09:00'
+id: 36a015f1cea69508743a
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 ![](https://raw.githubusercontent.com/kvmdr/tech-articles/main/images/vmware-to-proxmox-cover-ja.png)
 
