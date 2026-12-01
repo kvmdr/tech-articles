@@ -2,16 +2,18 @@
 title: Claude Code × Proxmox：自宅ラボの運用とDR検証を任せてみた
 tags:
   - ClaudeCode
-  - Proxmox
+  - proxmox
   - homelab
   - 災害対策
   - AI
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-01T10:22:56+09:00'
+id: 7d1d15a7f412ef8973d3
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 
 この記事は Claude Code Advent Calendar 2026 シリーズ5 の14日目の記事です。
