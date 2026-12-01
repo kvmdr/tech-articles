@@ -1,4 +1,5 @@
 {
   "kvm-migration-ecosystem.md": 5152088,
-  "proxmox-vm-vs-lxc.md": 5154701
+  "proxmox-vm-vs-lxc.md": 5154701,
+  "vmware-to-proxmox-migrate-then-protect.md": 5162673
 }
