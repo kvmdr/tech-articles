@@ -2,16 +2,18 @@
 title: 共有ストレージを満杯にして、ラボ全体を止めた話
 tags:
   - やらかし
-  - NFS
+  - nfs
   - PostgreSQL
   - homelab
   - 災害対策
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-01T10:27:54+09:00'
+id: 15834cf4caf1204250a9
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 
 この記事は「本番環境などでやらかしちゃった人 Advent Calendar 2026」シリーズ2 の7日目の記事です。
