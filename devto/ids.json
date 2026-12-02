@@ -1,5 +1,6 @@
 {
   "kvm-migration-ecosystem.md": 5152088,
   "proxmox-vm-vs-lxc.md": 5154701,
-  "vmware-to-proxmox-migrate-then-protect.md": 5162673
+  "vmware-to-proxmox-migrate-then-protect.md": 5162673,
+  "cdp-checkpoint-restart-ai-era.md": 5168232
 }
