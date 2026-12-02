@@ -5,13 +5,15 @@ tags:
   - バックアップ
   - DR
   - KVM
-  - Proxmox
+  - proxmox
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-02T23:49:45+09:00'
+id: ca109c01ac8a6ac5e634
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 
 ![](https://raw.githubusercontent.com/kvmdr/tech-articles/main/images/cdp-checkpoint-restart-cover-ja.png)
