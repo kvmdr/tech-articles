@@ -7,7 +7,7 @@ tags:
   - インフラ
   - 仮想化
 private: false
-updated_at: '2026-12-05T01:25:53+09:00'
+updated_at: '2026-12-05T06:06:59+09:00'
 id: 14cbe6d92b7f81f3fe9b
 organization_url_name: null
 slide: false
