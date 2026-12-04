@@ -2,16 +2,18 @@
 title: 数字で見るランサムウェア：2025年は過去最多、2026年はそれを上回る
 tags:
   - ランサムウェア
-  - セキュリティ
+  - Security
   - バックアップ
   - インフラ
   - 仮想化
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-05T01:25:53+09:00'
+id: 14cbe6d92b7f81f3fe9b
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 ![](https://raw.githubusercontent.com/kvmdr/tech-articles/main/images/ransomware-2025-2026-infographic-ja.jpg)
 
