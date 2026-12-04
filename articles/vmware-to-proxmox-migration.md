@@ -78,3 +78,4 @@ Broadcom による買収以降、VMware から少しずつ離れる企業が増�
 
 参考：[Proxmox VE Wiki: Migrate to Proxmox VE](https://pve.proxmox.com/wiki/Migrate_to_Proxmox_VE)、[CloudBolt 調査（2026 年 2 月）](https://www.cloudbolt.io/company/news/new-cloudbolt-research-86-of-companies-actively-reducing-their-vmware-footprint/)
 
+
