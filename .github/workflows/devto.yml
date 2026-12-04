@@ -23,6 +23,14 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: List articles changed in this push
+        if: github.event_name == 'push'
+        run: |
+          files=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'devto/*.md' 2>/dev/null | tr '\n' ' ')
+          echo "CHANGED_FILES=$files" >> "$GITHUB_ENV"
+          echo "Changed: $files"
       - run: python3 scripts/devto_publish.py
         env:
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}

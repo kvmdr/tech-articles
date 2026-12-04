@@ -12,6 +12,7 @@ import os
 import pathlib
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -34,11 +35,20 @@ def save(p, d):
 
 
 def http(method, url, body, headers):
-    req = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None,
-                                 method=method, headers={"Content-Type": "application/json",
-                                                         "User-Agent": UA, **headers})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read())
+    """Send one request; on HTTP 429 wait and retry, up to 4 tries."""
+    for attempt in range(4):
+        req = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None,
+                                     method=method, headers={"Content-Type": "application/json",
+                                                             "User-Agent": UA, **headers})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == 3:
+                raise
+            wait = int(e.headers.get("Retry-After") or 0) or 35
+            print(f"rate limited by {url.split('/')[2]}, waiting {wait}s")
+            time.sleep(wait)
 
 
 def front_matter(md):
@@ -68,8 +78,21 @@ if not devto_key:
     print("DEVTO_API_KEY secret is not set, skipping.")
     sys.exit(0)
 
+# CHANGED_FILES (set by the workflow on push) lists the devto/*.md files changed in
+# that push. Only those, plus articles not yet on dev.to, are sent, so a push does
+# not resend every article and trip dev.to's rate limit. A manual run (no
+# CHANGED_FILES) sends everything.
+changed_env = os.environ.get("CHANGED_FILES")
+changed = None if changed_env is None else {pathlib.Path(p).name for p in changed_env.split()}
+sent = 0
+
 for md_path in sorted((ROOT / "devto").glob("*.md")):
     name, md = md_path.name, md_path.read_text()
+    if changed is not None and name not in changed and name in devto_ids:
+        continue
+    if sent:
+        time.sleep(5)
+    sent += 1
     fm, body = front_matter(md)
     h = {"api-key": devto_key, "Accept": "application/vnd.forem.api-v1+json"}
     try:
