@@ -12,12 +12,13 @@ tags: security, ransomware, devops, sysadmin
 
 The clearest public signal is the number of victims that ransomware groups name on their data leak sites. Check Point Research tracks more than 70 of these sites every quarter.
 
-| Quarter | Victims named | Quarter | Victims named |
+| Quarter | 2025 | 2026 | Change |
 |---|---|---|---|
-| Q1 2025 | 2,285 | Q1 2026 | 2,122 |
-| Q2 2025 | 1,607 | Q2 2026 | 2,139 |
-| Q3 2025 | 1,592 | Q3 2026 | **2,830** |
-| Q4 2025 | 2,416 | | |
+| Q1 | 2,285 | 2,122 | down 7% |
+| Q2 | 1,607 | 2,139 | up 33% |
+| Q3 | 1,592 | **2,830** | **up 78%** |
+| Q4 | 2,416 | quarter not over yet | |
+| **Total** | **7,900** | **7,091** (Q1 to Q3) | |
 
 That adds up to **7,900 victims in 2025**. The first nine months of 2026 already reached **7,091**, which is **29% more** than the same nine months of 2025. Q3 2026 was the highest quarter ever recorded.
 
