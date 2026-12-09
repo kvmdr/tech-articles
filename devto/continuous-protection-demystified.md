@@ -106,3 +106,4 @@ CDP is not free. Plan for these before you switch it on:
 ## The short version
 
 Backups answer "can I get my data back?". Continuous protection answers "how fast can the business run again, and how fast can it come home?". It turns failover from hours into minutes, testing from a yearly event into a routine, and failback from a full copy into sending only what changed. If your plan stops at backups, those are the three questions to ask next.
+

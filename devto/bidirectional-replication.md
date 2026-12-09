@@ -100,3 +100,4 @@ A test of A to B proves nothing about B to A. Each direction has its own firewal
 ## The short version
 
 Bidirectional replication turns two sites into each other's safety net and makes good use of hardware you already own. Size each site for the day it has to carry both, give each direction its own capacity on the WAN, keep applications together, and test both directions, including failback. Do that and either site can fail without taking the business with it.
+
