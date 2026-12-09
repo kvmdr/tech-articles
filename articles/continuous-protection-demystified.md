@@ -1,6 +1,6 @@
 ---
 title: "継続的データ保護(CDP)をひもとく: フェイルオーバー、テスト、フェイルバックを左右する理由"
-emoji: "🛡️"
+emoji: "🔄"
 type: "tech"
 topics: ["dr", "virtualization", "proxmox", "kvm", "infrastructure"]
 published: true
