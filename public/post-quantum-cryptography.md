@@ -1,14 +1,14 @@
 ---
 title: '耐量子計算機暗号(PQC)入門: 2026年に何が変わり、技術スタックの何に影響するのか'
 tags:
-  - セキュリティ
+  - Security
   - 暗号
   - TLS
   - Linux
-  - PQC
+  - pqc
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-10T08:28:38+09:00'
+id: 3cc866f2eff6257882ca
 organization_url_name: null
 slide: false
 ignorePublish: false
