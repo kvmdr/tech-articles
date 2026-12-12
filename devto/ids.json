@@ -7,5 +7,6 @@
   "bidirectional-replication.md": 5215551,
   "continuous-protection-demystified.md": 5226205,
   "post-quantum-cryptography.md": 5226544,
-  "quantum-safe-disaster-recovery.md": 5233902
+  "quantum-safe-disaster-recovery.md": 5233902,
+  "proxmox-thick-lvm-to-thin-dr.md": 5247184
 }

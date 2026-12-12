@@ -7,5 +7,6 @@
   "bidirectional-replication.md": "6b181c99f01694d2e4a24b3a",
   "continuous-protection-demystified.md": "6b19ce12d042b52534efafae",
   "post-quantum-cryptography.md": "6b19e42fa0e981b7f9ffbbf9",
-  "quantum-safe-disaster-recovery.md": "6b1b005e4b1e6ffc0b4c70ee"
+  "quantum-safe-disaster-recovery.md": "6b1b005e4b1e6ffc0b4c70ee",
+  "proxmox-thick-lvm-to-thin-dr.md": "6b1d31a962bf3fefaa6e5700"
 }
