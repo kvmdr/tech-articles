@@ -2,12 +2,12 @@
 title: '本番はThick LVM、DRサイトはLVM-thin: Proxmoxで使える方法と注意点'
 tags:
   - proxmox
-  - LVM
+  - lvm
   - ストレージ
   - 災害対策
   - インフラ
 private: false
-updated_at: '2026-12-14T20:14:20+09:00'
+updated_at: '2026-12-15T22:14:56+09:00'
 id: ac796e43f337548f5639
 organization_url_name: null
 slide: false
