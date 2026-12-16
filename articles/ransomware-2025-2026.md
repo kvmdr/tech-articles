@@ -73,3 +73,4 @@ Sophos は毎年、ランサムウェアの被害を受けた数千の組織に�
 * Beazley Security：[Quarterly Threat Report, Q3 2026](https://beazley.security/insights/quarterly-threat-report-third-quarter-2026)
 * Searchlight Cyber（Infosecurity Magazine 経由）：[Record number of ransomware victims and groups in 2025](https://www.infosecurity-magazine.com/news/record-number-ransomware-victims/)
 
+
