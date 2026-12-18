@@ -10,5 +10,6 @@
   "quantum-safe-disaster-recovery.md": "6b1b005e4b1e6ffc0b4c70ee",
   "proxmox-thick-lvm-to-thin-dr.md": "6b1d31a962bf3fefaa6e5700",
   "tls-transport.md": "6b1fcf88040ea1e96c9dffd7",
-  "backup-is-not-dr.md": "6b213d243f1abe4bdb2a14ff"
+  "backup-is-not-dr.md": "6b213d243f1abe4bdb2a14ff",
+  "proxmox-storage-dr.md": "6b2541e18c3dd98789a4bae7"
 }
