@@ -11,5 +11,6 @@
   "proxmox-thick-lvm-to-thin-dr.md": 5247184,
   "tls-transport.md": 5261980,
   "backup-is-not-dr.md": 5272793,
-  "proxmox-storage-dr.md": 5304181
+  "proxmox-storage-dr.md": 5304181,
+  "granular-recovery-dr.md": 5305834
 }
