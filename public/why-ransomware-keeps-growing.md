@@ -7,11 +7,13 @@ tags:
   - AI
   - インフラ
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-20T22:30:56+09:00'
+id: 55ae92d1bce15d8d8ecd
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 
 ![](https://raw.githubusercontent.com/kvmdr/tech-articles/main/images/ransomware-causes-cover-ja.png)

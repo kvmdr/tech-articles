@@ -1,17 +1,19 @@
 ---
 title: LVM thin、Thick LVM、ZFS：KVMDRがProxmoxのストレージごとにDRを守り、ほぼリアルタイムで複製する仕組み
 tags:
-  - Proxmox
+  - proxmox
   - ZFS
-  - LVM
+  - lvm
   - 災害対策
   - ストレージ
 private: false
-updated_at: '2026-12-19T03:15:43+09:00'
+updated_at: '2026-12-20T22:30:56+09:00'
 id: 5c1d9a5ad1527becc43e
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 ![](https://raw.githubusercontent.com/kvmdr/tech-articles/main/images/proxmox-storage-dr-cover-ja.png)
 
