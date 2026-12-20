@@ -7,7 +7,7 @@ tags:
   - 災害対策
   - ストレージ
 private: false
-updated_at: '2026-12-18T23:23:34+09:00'
+updated_at: '2026-12-19T03:15:43+09:00'
 id: 5c1d9a5ad1527becc43e
 organization_url_name: null
 slide: false
