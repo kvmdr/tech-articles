@@ -1,17 +1,19 @@
 ---
 title: Proxmox VEのネイティブなVM・コンテナ複製はどう動き、どこで止まるのか
 tags:
-  - Proxmox
+  - proxmox
   - DR
   - 仮想化
   - Security
   - インフラ
 private: false
-updated_at: '2026-12-21T03:43:22+09:00'
+updated_at: '2026-12-21T03:45:04+09:00'
 id: 85741dbe234fd7d046c1
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 
 ![](https://raw.githubusercontent.com/kvmdr/tech-articles/main/images/pve-replication-cover-ja.png)
