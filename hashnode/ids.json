@@ -12,5 +12,6 @@
   "tls-transport.md": "6b1fcf88040ea1e96c9dffd7",
   "backup-is-not-dr.md": "6b213d243f1abe4bdb2a14ff",
   "proxmox-storage-dr.md": "6b2541e18c3dd98789a4bae7",
-  "granular-recovery-dr.md": "6b257848ab33ecff03ab059f"
+  "granular-recovery-dr.md": "6b257848ab33ecff03ab059f",
+  "why-ransomware-keeps-growing.md": "6b27d84c84f58935e9d59b98"
 }
