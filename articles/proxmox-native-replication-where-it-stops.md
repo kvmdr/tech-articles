@@ -124,3 +124,4 @@ Proxmoxは優れた部品を提供しています。ローカルストレージ�
 ---
 
 [7日間の無料トライアル](https://kvmdr.ai/ja/free-trial/)で自分のラボで試すか、[KVMDRコミュニティページ](https://kvmdr.ai/ja/community.html)でハウツー動画を見るか、[KVMDR DRアカデミー](https://academy.kvmdr.ai/?lang=ja)でこのすべての土台となるDRの基礎を学んでください。
+
