@@ -27,7 +27,7 @@ It sends GET requests only, with a token that has the PVEAuditor role. It change
 
 The raw data is attached inside the PDF as `discover-data.json` and `discover-guests.csv`, so nothing is hidden in the numbers. The report is in English, Japanese or Korean.
 
-In our lab, 13 guests with 171 GB in use came out at 99 GB of change a day, 9.2 Mbps on average and 544 Mbps at the busiest half hour, 2.0 TB of DR storage and an 8.5 TB repository. It also flagged that the DR host was short of memory for all of them, which is exactly the kind of thing you want to know before the bad day.
+In our lab, 13 guests with 171 GB in use came out at 99 GB of change a day, 9.2 Mbps on average and 544 Mbps at the busiest half hour, 2.0 TB of DR storage and an 8.5 TB repository. It also flagged that the DR host was short of memory for all of them, which is exactly the kind of thing you want to know before the bad day. See it for yourself: a [sample report](https://kvmdr.ai/docs/KVMDR-Discover-sample-report-en.pdf) from our lab, with the names hidden. It is also in [Japanese](https://kvmdr.ai/docs/KVMDR-Discover-sample-report-ja.pdf) and [Korean](https://kvmdr.ai/docs/KVMDR-Discover-sample-report-ko.pdf).
 
 ![The report summary](https://raw.githubusercontent.com/kvmdr/tech-articles/main/images/discover-report-en.jpg)
 
@@ -89,6 +89,10 @@ When the two fingerprints match, tick the box and click **Trust and read**. From
 Guests at the DR site, and Discover itself, start unticked. Templates are left out. Tick a DR site guest to protect it in the other direction too.
 
 The questions are the ones only you can answer: the link between sites, recovery time targets, how many monthly and yearly points to keep, the rules you follow, what protects the guests today, and where the repository will live. For the repository, **Exists now** lists the shared storage Discover found (NFS, iSCSI, ZFS over iSCSI, shared LVM or a shared directory) and uses its real free space; **Planned** lets you type it in.
+
+## Built to be trusted
+
+A tool that reads your clusters should earn that access. Discover sends GET requests only, with a PVEAuditor token, and warns you if the token has more rights than reading needs. Each site gets its own token, and the setup commands remove any token left from an earlier run. Discover pins each node's certificate only after you compare its fingerprint with Proxmox. It opens one port, TCP 8442, and tells you the exact firewall rules to ask for. The OCI image has no shell, no login and no package manager. What it reads stays in memory and leaves only in the PDF you download. And all of it is open source.
 
 ## Your data stays with you
 
