@@ -4,14 +4,16 @@ tags:
   - proxmox
   - DR
   - ストレージ
-  - VMware
+  - vmware
   - 災害対策
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-22T11:33:26+09:00'
+id: d4d6f05555e7549aa9fa
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 ![](https://raw.githubusercontent.com/kvmdr/tech-articles/main/images/dr-storage-proxmox-cover-ja.png)
 
