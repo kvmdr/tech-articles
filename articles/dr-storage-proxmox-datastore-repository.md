@@ -3,7 +3,7 @@ title: "Proxmox VEのDRストレージ：データストアとリポジトリを
 emoji: "📦"
 type: "tech"
 topics: ["proxmox", "dr", "storage", "vmware", "infra"]
-published: false
+published: true
 ---
 
 ![](/images/dr-storage-proxmox-cover-ja.png)
