@@ -2,16 +2,18 @@
 title: DRは自分のデータでサイジングする：ディスカバリーが先である理由
 tags:
   - DR
-  - Proxmox
+  - proxmox
   - KVM
   - インフラ
   - バックアップ
 private: false
-updated_at: ''
+updated_at: '2026-12-24T10:46:14+09:00'
 id: 6df49e993376224a99e4
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 ![](https://raw.githubusercontent.com/kvmdr/tech-articles/main/images/discover-first-dr-cover-ja.png)
 

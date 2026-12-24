@@ -1,17 +1,19 @@
 ---
 title: VMwareからProxmoxへ：移行の前にまずディスカバリー
 tags:
-  - Proxmox
-  - VMware
+  - proxmox
+  - vmware
   - 移行
   - KVM
   - インフラ
 private: false
-updated_at: ''
+updated_at: '2026-12-24T10:46:13+09:00'
 id: 6d2b314f3227dec3a4e9
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 ![](https://raw.githubusercontent.com/kvmdr/tech-articles/main/images/discover-first-migration-cover-ja.png)
 
