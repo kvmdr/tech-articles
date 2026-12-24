@@ -17,5 +17,7 @@
   "proxmox-native-replication-where-it-stops.md": "6b2821c2934de5782fc9f7d5",
   "korea-cyber-surge-dec-2026.md": "6b285828f3dbe452387f446e",
   "kvmdr-discover-proxmox-dr-sizing.md": "6b2940abd35808666a99ce64",
-  "dr-storage-proxmox-datastore-repository.md": "6b29dac1544f6bf2bee0ed0d"
+  "dr-storage-proxmox-datastore-repository.md": "6b29dac1544f6bf2bee0ed0d",
+  "discover-first-dr.md": "6b2c78eacd84f1f0aad49794",
+  "discover-first-migration.md": "6b2c78f09240933a12cedf6f"
 }
