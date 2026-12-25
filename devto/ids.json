@@ -19,5 +19,6 @@
   "kvmdr-discover-proxmox-dr-sizing.md": 5329916,
   "dr-storage-proxmox-datastore-repository.md": 5333584,
   "discover-first-dr.md": 5353572,
-  "discover-first-migration.md": 5353574
+  "discover-first-migration.md": 5353574,
+  "qemu-vhost-net-escape-cve-2026-137688.md": 5368722
 }
